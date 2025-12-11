@@ -1,0 +1,55 @@
+/* --- Basic Styles --- */
+* { margin:0; padding:0; box-sizing:border-box; font-family: Poppins, sans-serif; }
+body { background: linear-gradient(135deg,#ff4d79,#ff92c2,#ff4da6); background-size:300% 300%; animation:bgMove 10s infinite alternate ease; overflow-x:hidden; height:100vh; }
+
+@keyframes bgMove { 0% {background-position:left top;} 100% {background-position:right bottom;} }
+
+.container { text-align:center; position:relative; z-index:10; padding-top:30px; }
+h1 { font-size:32px; color:white; text-shadow:0 0 10px rgba(255,255,255,.8); animation:glow 2s infinite alternate; }
+@keyframes glow { from {text-shadow:0 0 5px #fff;} to {text-shadow:0 0 20px #fff;} }
+
+.card { width:90%; max-width:350px; margin:auto; background:rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding:20px; border-radius:20px; box-shadow:0 0 20px rgba(255,255,255,0.4); animation:cardFloat 3s infinite ease-in-out; }
+@keyframes cardFloat { 0% {transform:translateY(0);} 50% {transform:translateY(-7px);} 100% {transform:translateY(0);} }
+
+input { width:90%; padding:12px; margin:10px 0; border-radius:12px; border:none; outline:none; font-size:16px; }
+button { width:90%; padding:12px; border:none; background:#ff2c7d; color:white; font-size:18px; border-radius:12px; cursor:pointer; transition:.3s; margin-top:10px; }
+button:hover { background:#ff0066; transform:scale(1.05); }
+
+.ring { margin:20px auto; width:160px; height:160px; border-radius:50%; background:conic-gradient(#ff6b6b 0%, rgba(0,0,0,0.05) 0%); display:flex; align-items:center; justify-content:center; transition: background 1.3s; animation:spinGlow 1.6s ease forwards; }
+@keyframes spinGlow { 0% {transform:rotate(0) scale(0.9);} 100% {transform:rotate(360deg) scale(1);} }
+
+.percent-num { font-size:38px; font-weight:bold; color:white; text-shadow:0 0 10px #fff; animation:popIn 0.6s ease; }
+@keyframes popIn { 0% {transform:scale(0); opacity:0;} 70% {transform:scale(1.25); opacity:1;} 100% {transform:scale(1);} }
+
+/* Heart Rain */
+.heart-rain { position:fixed; top:0; left:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:1; }
+.heart-rain span { position:absolute; top:-10%; font-size:18px; color:rgba(255,80,120,0.9); animation:fall linear infinite; filter:drop-shadow(0 0 6px rgba(255,0,80,0.8)); }
+@keyframes fall { 0% { transform:translateY(-10vh) scale(0.9); opacity:1; } 100% { transform:translateY(110vh) scale(1.2); opacity:0; } }
+
+/* Special Images */
+.special-images { display:flex; justify-content:space-around; flex-wrap:wrap; margin-top:20px; z-index:15; }
+.special-images.hidden { display:none; }
+
+.special-images img { width:80px; height:80px; border-radius:15px; box-shadow:0 0 20px #ff33aa; margin:10px; opacity:0; transform:scale(0); }
+
+/* Pop-in animation */
+.pop-in { animation: floatScale 1s ease forwards; }
+
+/* Continuous floating + rotation animation */
+.float-continuous { animation: floatAnim 4s ease-in-out infinite alternate; }
+
+/* Pop-in keyframes */
+@keyframes floatScale { 
+  0% { transform:translateY(20px) scale(0); opacity:0; } 
+  50% { transform:translateY(-10px) scale(1.1); opacity:1; } 
+  100% { transform:translateY(0px) scale(1); opacity:1; } 
+}
+
+/* Continuous floating + rotation keyframes */
+@keyframes floatAnim {
+  0% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 0 5px #ff66aa); }
+  25% { transform: translateY(-8px) rotate(5deg); filter: drop-shadow(0 0 15px #ff33cc); }
+  50% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 0 5px #ff66aa); }
+  75% { transform: translateY(8px) rotate(-5deg); filter: drop-shadow(0 0 15px #ff33cc); }
+  100% { transform: translateY(0px) rotate(0deg); filter: drop-shadow(0 0 5px #ff66aa); }
+}
